@@ -1,6 +1,7 @@
 import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requiredFiles = [
@@ -31,6 +32,29 @@ for (const reference of localReferences) {
 }
 
 const projects = await readFile(path.join(root, 'projects.js'), 'utf8');
+const catalogWindow = {};
+runInNewContext(projects, { window: catalogWindow });
+const catalog = catalogWindow.PORTFOLIO_PROJECTS;
+if (catalog.length !== 14) {
+  throw new Error(`Expected 14 portfolio projects; found ${catalog.length}.`);
+}
+if (catalog.some((project) => /pubwek/i.test(project.id + project.title))) {
+  throw new Error('A project marked confidential by its client is present in the portfolio catalogue.');
+}
+const personalProject = catalog.find((project) => project.id === 'macdios');
+if (personalProject?.type !== 'personal') {
+  throw new Error('MACDIOS must remain marked as the personal project.');
+}
+if (catalog.some((project) => project.id !== 'macdios' && project.type !== 'client')) {
+  throw new Error('Projects other than MACDIOS must be marked as client work.');
+}
+const restaurantIds = ['beninfeast', 'the-eat-food', 'le-caviar', 'negro-palace', 'the-summit', 'cabane-du-pecheur', 'bidossessi'];
+for (const id of restaurantIds) {
+  const project = catalog.find((item) => item.id === id);
+  if (!project || !['React', 'Django'].every((technology) => project.stack.includes(technology))) {
+    throw new Error(`Restaurant project ${id} must list React and Django.`);
+  }
+}
 const projectImages = [...projects.matchAll(/image\s*:\s*["'](images\/[^"']+)["']/g)]
   .map((match) => match[1]);
 
@@ -42,4 +66,6 @@ for (const image of projectImages) {
   await access(path.join(root, image));
 }
 
-console.log(`Validated ${requiredFiles.length} required files, ${localReferences.length} local HTML references and ${projectImages.length} project images.`);
+const missingLiveLinks = catalog.filter((project) => !project.url && !project.demo).map((project) => project.title);
+console.log(`Validated ${requiredFiles.length} required files, ${localReferences.length} local HTML references, ${projectImages.length} project images and ${catalog.length} projects.`);
+console.log(`Projects needing a client-facing URL: ${missingLiveLinks.join(', ')}.`);
