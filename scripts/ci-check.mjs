@@ -11,6 +11,8 @@ const requiredFiles = [
   'projects.js',
   'documents/cv.html',
   'documents/CV_Avocevou_Mahoudjro_Cephace.pdf',
+  'documents/catalogue.html',
+  'documents/Catalogue_Projets_Avocevou_Cephace.pdf',
   'favicon.svg',
   'robots.txt',
   'sitemap.xml',
@@ -105,6 +107,10 @@ if (!cv.includes('28 novembre 2026') || !cv.includes('QHSSE au quotidien') || /P
 const pdf = await readFile(path.join(root, 'documents/CV_Avocevou_Mahoudjro_Cephace.pdf'));
 if (pdf.subarray(0, 5).toString() !== '%PDF-' || (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 1) {
   throw new Error('The downloadable CV must be a valid, one-page PDF.');
+}
+const cataloguePdf = await readFile(path.join(root, 'documents/Catalogue_Projets_Avocevou_Cephace.pdf'));
+if (cataloguePdf.subarray(0, 5).toString() !== '%PDF-' || (cataloguePdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 5) {
+  throw new Error('The downloadable project catalogue must be a valid, five-page PDF.');
 }
 const assetsIgnore = await readFile(path.join(root, '.assetsignore'), 'utf8');
 for (const ignoredPath of ['.github/', 'scripts/', 'tmp/', 'documents/cv.html']) {
