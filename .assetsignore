@@ -1,5 +1,10 @@
 .git/
 .wrangler/
+.github/
+scripts/
+tmp/
+.miktex/
 wrangler.jsonc
 .assetsignore
 README.md
+documents/cv.html

@@ -8,6 +8,7 @@
     @page{size:A4;margin:12mm 14mm}
     *{box-sizing:border-box}
     body{margin:0;color:#17233b;font:9.2pt/1.38 Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
     h1,h2,h3,p,ul{margin:0}
     header{border-bottom:2px solid #1675ed;padding-bottom:9px;margin-bottom:11px}
     h1{font-size:23pt;letter-spacing:-.6px;line-height:1.05}
@@ -26,8 +27,9 @@
     .project strong{color:#17233b}
     .stack{color:#1268c9;font-size:8.2pt}
     .education{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
-    footer{position:fixed;bottom:-6mm;left:0;right:0;padding-top:4px;border-top:1px solid #dce5f1;color:#697892;text-align:center;font-size:7.7pt}
-    @media screen{body{max-width:850px;margin:36px auto;padding:0 28px;font-size:15px;line-height:1.55}header{padding:0 0 18px;margin-bottom:24px}h1{font-size:34px}.title{font-size:14px}.contact{font-size:13px;gap:6px 18px}section{margin-top:24px}h2{font-size:14px;padding-bottom:5px}.skills,.project-list,.education{gap:10px 22px}footer{position:static;margin-top:44px;font-size:12px}}
+    footer{margin-top:8mm;padding-top:4px;border-top:1px solid #dce5f1;color:#697892;text-align:center;font-size:7.7pt}
+    @media screen{body{max-width:850px;margin:36px auto;padding:0 28px;font-size:15px;line-height:1.55}header{padding:0 0 18px;margin-bottom:24px}h1{font-size:34px}.title{font-size:14px}.contact{font-size:13px;gap:6px 18px}section{margin-top:24px}h2{font-size:14px;padding-bottom:5px}.skills,.project-list,.education{gap:10px 22px}footer{margin-top:44px;font-size:12px}}
+    @media print{footer{display:none}}
     @media screen and (max-width:600px){body{margin:20px auto;padding:0 18px}h1{font-size:27px}.skills,.project-list,.education{grid-template-columns:1fr}}
   </style>
 </head>
@@ -35,7 +37,7 @@
   <header>
     <h1>AVOCEVOU MAHOUDJRO CEPHACE</h1>
     <p class="title">Développeur Full-Stack | Applications web, SaaS & sites web</p>
-    <div class="contact"><span>Cotonou, Bénin</span><span>+229 01 57 17 96 83</span><span>macevopro@gmail.com</span><span>github.com/cephaceavocevou45-collab</span></div>
+    <div class="contact"><span>Cotonou, Bénin</span><a href="tel:+2290157179683">+229 01 57 17 96 83</a><a href="mailto:macevopro@gmail.com">macevopro@gmail.com</a><a href="https://github.com/cephaceavocevou45-collab">GitHub</a><a href="https://portfolio-macevo.cephacemacevo.workers.dev/">Portfolio</a></div>
   </header>
 
   <section>
@@ -76,19 +78,21 @@
       <p class="project"><strong>MAHOUDJRO IA</strong> <span class="stack">| SaaS client</span><br>Espace de travail réunissant conversations, contacts, campagnes et outils d’équipe.</p>
       <p class="project"><strong>MACDIOS</strong> <span class="stack">| React · Django · Railway · Projet personnel</span><br>Application SaaS de gestion commerciale : ventes, stocks et crédits clients.</p>
       <p class="project"><strong>MACEVO</strong> <span class="stack">| React · Django · Projet client</span><br>Plateforme SaaS pour créer et gérer rapports et mémoires scientifiques.</p>
-      <p class="project"><strong>Agencis</strong> <span class="stack">| React · Django · Railway · Projet client</span><br>Application de gestion avec tableau de bord, utilisateurs et statistiques.</p>
+      <p class="project"><strong>Agencis</strong> <span class="stack">| React · Django · Projet client</span><br>Application de gestion avec tableau de bord, utilisateurs et statistiques.</p>
       <p class="project"><strong>DevisFlash</strong> <span class="stack">| React · Node.js · Projet client</span><br>Application SaaS de création de devis, factures et reçus.</p>
-      <p class="project"><strong>Molah</strong> <span class="stack">| React · Django · Railway · Projet client</span><br>Boutique e-commerce avec catalogue, panier, commandes et espace d’administration.</p>
+      <p class="project"><strong>Molah</strong> <span class="stack">| React · Django · Projet client</span><br>Boutique e-commerce avec catalogue, panier, commandes et espace d’administration.</p>
       <p class="project"><strong>Amour des Apôtres</strong> <span class="stack">| Angular · Node.js · PostgreSQL · Projet client</span><br>Application web et mobile pour une communauté d’église.</p>
       <p class="project"><strong>BéninFeast & sites de restaurant</strong> <span class="stack">| React · Django · Projets clients</span><br>Sites web de restauration avec menu, galerie et réservation.</p>
     </div>
+    <p style="margin-top:5px;color:#52617c;font-size:8pt">Agencis, Molah et BéninFeast sont hébergés par leurs clients ; leurs liens publics ne m’ont pas été communiqués.</p>
   </section>
 
   <section>
     <h2>Formation & langues</h2>
     <div class="education">
       <p><strong>2025–en cours :</strong> Université d’Abomey-Calavi — Licence 1, Mathématiques, Informatique et Applications (MIA)<br><strong>2024–2026 :</strong> OpenClassrooms — formations en développement web<br><strong>2024 :</strong> Baccalauréat, série C</p>
-      <p><strong>Français :</strong> courant<br><strong>Anglais :</strong> intermédiaire (à confirmer)</p>
+      <p><strong>QHSSE au quotidien :</strong> Qualité, hygiène, santé, sécurité et environnement.<br>Attestation obtenue le <time datetime="2026-11-28">28 novembre 2026</time>.<br>Application : évaluation des exigences, prévention des risques et amélioration continue dans l’analyse de projets.</p>
+      <p><strong>Français :</strong> courant<br><strong>Anglais :</strong> intermédiaire (autoévalué)</p>
     </div>
   </section>
   <footer>AVOCEVOU MAHOUDJRO CEPHACE • CV — Développeur Full-Stack</footer>

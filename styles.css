@@ -20,3 +20,21 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none}}
 @media(min-width:741px){.hero h1{font-size:clamp(42px,4.6vw,66px)}}
 @media(max-width:740px){.menu-toggle{margin-left:0}.header-tools{margin-left:auto}}
+.mockup-shelf[hidden]{display:none!important}.mockup-shelf{margin-top:72px;padding-top:30px;border-top:1px solid var(--line)}.mockup-heading{display:grid;grid-template-columns:.42fr 1fr;gap:24px;align-items:start;margin-bottom:24px}.mockup-heading .section-index{color:var(--muted);font-size:9px;letter-spacing:.09em}.mockup-heading h3{margin:0;font-size:clamp(25px,3vw,36px);font-weight:600;letter-spacing:-.04em}.mockup-heading p{max-width:620px;margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.8}.mockup-list{border-top:1px solid var(--line)}.mockup-item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:18px;padding:19px 8px;border-bottom:1px solid var(--line);transition:background .2s}.mockup-item:hover{background:var(--surface)}.mockup-number{color:var(--accent);font-size:10px}.mockup-copy h4{margin:6px 0;font-size:16px;font-weight:600}.mockup-copy p{margin:0 0 9px;max-width:680px;color:var(--muted);font-size:10px;line-height:1.7}.mockup-copy .project-kind{display:inline-block}.mockup-open{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);color:var(--text);font-size:10px;white-space:nowrap}.mockup-open span{color:var(--accent)}.mockup-open:hover{border-color:var(--accent)}.project-access-note{margin:12px 0 0!important;padding:8px 10px;border-left:2px solid var(--accent);background:var(--bg-soft);font-size:9px!important}.project-visual-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 74% 24%,var(--placeholder-glow,rgba(197,239,105,.13)),transparent 32%),linear-gradient(135deg,#1e261d,#11150f)}.preview-monogram{position:relative;z-index:1;display:grid;place-items:center;width:84px;aspect-ratio:1;border:1px solid rgba(230,239,222,.26);border-radius:50%;color:var(--accent);font:500 44px var(--mono)}.placeholder-label{position:relative;z-index:1;left:auto;bottom:auto;color:var(--muted);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.credential-card{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:18px;margin-top:28px;padding:22px;border:1px solid var(--line);background:var(--surface)}.credential-mark{display:grid;place-items:center;width:48px;height:48px;background:var(--accent-soft);color:var(--accent);font:500 22px var(--mono)}.credential-card h3{margin:5px 0;font-size:18px;font-weight:600}.credential-card p{max-width:760px;margin:0;color:var(--muted);font-size:10px;line-height:1.8}.credential-card time{color:var(--accent);font:9px var(--mono);white-space:nowrap}
+@media(max-width:740px){.mockup-heading{grid-template-columns:1fr;gap:10px}.mockup-item{grid-template-columns:28px 1fr;gap:12px}.mockup-open{grid-column:2;justify-self:start}.credential-card{grid-template-columns:44px 1fr;gap:12px;padding:16px}.credential-mark{width:40px;height:40px}.credential-card time{grid-column:2;white-space:normal;line-height:1.6}}
+.hero-actions{flex-wrap:wrap;gap:14px 22px}
+@media(max-width:430px){
+  .header-inner{gap:6px;min-width:0}
+  .brand{min-width:0;gap:6px}
+  .brand-name{font-size:11px;white-space:nowrap}
+  .menu-toggle{flex:none;width:34px}
+  .header-tools{flex:none;gap:4px}
+  .tool-button{min-width:30px;padding-inline:4px}
+  .hero-copy{min-width:0;width:100%;max-width:100%}
+  .hero h1{font-size:clamp(34px,10vw,40px);overflow-wrap:anywhere}
+  .hero-description{width:100%;max-width:100%;overflow-wrap:anywhere}
+  .eyebrow{min-width:0;flex-wrap:wrap}
+  .eyebrow-line,.eyebrow .mono{display:none}
+  .hero-actions{flex-direction:column;align-items:flex-start;gap:13px}
+  .hero-actions .text-link{max-width:100%;white-space:normal}
+}

@@ -9,6 +9,8 @@ const requiredFiles = [
   'styles.css',
   'app.js',
   'projects.js',
+  'documents/cv.html',
+  'documents/CV_Avocevou_Mahoudjro_Cephace.pdf',
   'favicon.svg',
   'robots.txt',
   'sitemap.xml',
@@ -45,14 +47,38 @@ const personalProject = catalog.find((project) => project.id === 'macdios');
 if (personalProject?.type !== 'personal') {
   throw new Error('MACDIOS must remain marked as the personal project.');
 }
-if (catalog.some((project) => project.id !== 'macdios' && project.type !== 'client')) {
-  throw new Error('Projects other than MACDIOS must be marked as client work.');
+if (catalog.some((project) => !['macdios', 'le-caviar', 'negro-palace', 'the-summit', 'cabane-du-pecheur', 'bidossessi'].includes(project.id) && project.type !== 'client')) {
+  throw new Error('Only client work, MACDIOS and the separated mockups should appear in the portfolio.');
 }
-const restaurantIds = ['beninfeast', 'the-eat-food', 'le-caviar', 'negro-palace', 'the-summit', 'cabane-du-pecheur', 'bidossessi'];
+const mockupIds = ['le-caviar', 'negro-palace', 'the-summit', 'cabane-du-pecheur', 'bidossessi'];
+for (const id of mockupIds) {
+  const project = catalog.find((item) => item.id === id);
+  if (!project || project.type !== 'mockup' || project.image !== null || !project.demo) {
+    throw new Error(`Mockup ${id} must be in the separate demo group and have no project screenshot.`);
+  }
+}
+if (catalog.filter((project) => project.type === 'mockup').length !== mockupIds.length) {
+  throw new Error('The mockup group should contain exactly five separate demonstration projects.');
+}
+const restaurantIds = ['beninfeast', 'the-eat-food'];
 for (const id of restaurantIds) {
   const project = catalog.find((item) => item.id === id);
   if (!project || !['React', 'Django'].every((technology) => project.stack.includes(technology))) {
     throw new Error(`Restaurant project ${id} must list React and Django.`);
+  }
+}
+for (const id of ['agencis', 'molah', 'beninfeast']) {
+  const project = catalog.find((item) => item.id === id);
+  if (project?.access !== 'client-hosted' || project.url) {
+    throw new Error(`${id} must disclose that the client owns hosting and no public link is provided.`);
+  }
+}
+for (const project of catalog) {
+  if (project.url && new URL(project.url).protocol !== 'https:') {
+    throw new Error(`${project.title} has an invalid or insecure public URL.`);
+  }
+  if (project.demo) {
+    await access(path.resolve(root, project.demo));
   }
 }
 const projectImages = [...projects.matchAll(/image\s*:\s*["'](images\/[^"']+)["']/g)]
@@ -68,4 +94,24 @@ for (const image of projectImages) {
 
 const missingLiveLinks = catalog.filter((project) => !project.url && !project.demo).map((project) => project.title);
 console.log(`Validated ${requiredFiles.length} required files, ${localReferences.length} local HTML references, ${projectImages.length} project images and ${catalog.length} projects.`);
-console.log(`Projects needing a client-facing URL: ${missingLiveLinks.join(', ')}.`);
+if (missingLiveLinks.some((title) => !['Agencis', 'Molah', 'BéninFeast'].includes(title))) {
+  throw new Error(`Unexpected project without public URL or demo: ${missingLiveLinks.join(', ')}.`);
+}
+console.log(`Client-hosted projects without public links are disclosed: ${missingLiveLinks.join(', ')}.`);
+const cv = await readFile(path.join(root, 'documents/cv.html'), 'utf8');
+if (!cv.includes('28 novembre 2026') || !cv.includes('QHSSE au quotidien') || /PUBWEK/i.test(cv)) {
+  throw new Error('The CV must include the QHSSE certificate date and exclude the project withheld by its client.');
+}
+const pdf = await readFile(path.join(root, 'documents/CV_Avocevou_Mahoudjro_Cephace.pdf'));
+if (pdf.subarray(0, 5).toString() !== '%PDF-' || (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 1) {
+  throw new Error('The downloadable CV must be a valid, one-page PDF.');
+}
+const assetsIgnore = await readFile(path.join(root, '.assetsignore'), 'utf8');
+for (const ignoredPath of ['.github/', 'scripts/', 'tmp/', 'documents/cv.html']) {
+  if (!assetsIgnore.includes(ignoredPath)) {
+    throw new Error(`Static asset publishing should exclude ${ignoredPath}.`);
+  }
+}
+if (/PUBWEK/i.test(html) || /PUBWEK/i.test(await readFile(path.join(root, 'app.js'), 'utf8'))) {
+  throw new Error('The portfolio must not reference PUBWEK.');
+}
