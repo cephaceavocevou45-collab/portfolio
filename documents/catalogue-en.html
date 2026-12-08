@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project catalogue — Avocevou Mahoudjro Cephace</title>
+  <style>
+    @page{size:A4;margin:13mm 14mm}
+    *{box-sizing:border-box}
+    :root{color-scheme:light;--navy:#17233b;--blue:#1675ed;--muted:#52617c;--line:#dce5f1;--pale:#f3f7fc}
+    html{font-family:Arial,Helvetica,sans-serif;color:var(--navy);font-size:9pt;line-height:1.42}
+    body{margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    a{color:inherit;text-decoration:none}
+    p,h1,h2{margin:0}
+    .catalog-page{position:relative;min-height:270mm;page-break-after:always;break-after:page;padding-bottom:13mm}
+    .catalog-page:last-child{page-break-after:auto;break-after:auto}
+    .cover{display:flex;flex-direction:column;justify-content:space-between;padding:0;min-height:270mm}
+    .cover-top{display:flex;justify-content:space-between;align-items:center;padding:0 0 7mm;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:10pt;letter-spacing:-.3px}
+    .brand-mark{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:var(--blue);color:#fff;font-size:15pt}
+    .cover-label,.eyebrow,.page-count{font:700 7pt/1.2 Arial,sans-serif;letter-spacing:1px;color:var(--blue);text-transform:uppercase}
+    .cover-main{padding:16mm 0 13mm}
+    .cover-main .eyebrow{display:inline-block;padding:7px 10px;border:1px solid #c8dcf7;background:var(--pale)}
+    .cover h1{max-width:165mm;margin:8mm 0 5mm;font-size:33pt;line-height:1.05;letter-spacing:-1.1px}
+    .cover h1 span{color:var(--blue)}
+    .cover-lead{max-width:145mm;color:var(--muted);font-size:12pt;line-height:1.55}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:13mm 0 11mm}
+    .stat{padding:5mm;border:1px solid var(--line);background:var(--pale)}
+    .stat strong{display:block;color:var(--blue);font-size:22pt;line-height:1}
+    .stat span{display:block;margin-top:3mm;color:var(--muted);font-size:8pt}
+    .cover-note{max-width:140mm;padding-left:4mm;border-left:2px solid var(--blue);color:var(--muted);font-size:9pt}
+    .cover-bottom{border-top:1px solid var(--line);padding-top:5mm}
+    .cover-contact{display:flex;flex-wrap:wrap;gap:3mm 8mm;color:var(--muted);font-size:8pt}
+    .cover-contact a{color:var(--blue)}
+    .cover-url{margin-top:4mm;color:var(--muted);font-size:7.5pt}
+    .page-heading{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid var(--line)}
+    .work-page>h1,.mockup-page>h1{margin:6mm 0 2mm;font-size:20pt;letter-spacing:-.5px}
+    .page-intro{margin-bottom:6mm;color:var(--muted);font-size:8.2pt}
+    .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-content:start}
+    .work-card{display:flex;flex-direction:column;min-width:0;min-height:91mm;overflow:hidden;border:1px solid var(--line);background:#fff;break-inside:avoid}
+    .card-image{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#f4f7fb}
+    .card-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+    .card-content{display:flex;flex:1;flex-direction:column;padding:4mm}
+    .card-meta{display:flex;justify-content:space-between;gap:3mm;color:var(--blue);font-size:6.4pt;font-weight:700;letter-spacing:.55px;text-transform:uppercase}
+    .card-content h2,.mockup-row h2{margin:2mm 0;font-size:13pt;line-height:1.15;letter-spacing:-.2px}
+    .card-content>p{color:var(--muted);font-size:8pt;line-height:1.4}
+    .stack{display:flex;flex-wrap:wrap;gap:1.5mm;margin-top:3mm}
+    .stack span{padding:1mm 2mm;background:var(--pale);color:var(--muted);font-size:6.6pt}
+    .card-footer{margin-top:auto;padding-top:3mm}
+    .card-link,.card-status{font-size:7pt;font-weight:700}
+    .card-link{color:var(--blue)}
+    .card-link span{font-size:10pt}
+    .card-status{color:#465672}
+    .work-card.wide{grid-column:1/-1;flex-direction:row;min-height:49mm}
+    .work-card.wide .card-image{width:42%;height:auto;aspect-ratio:auto;border-right:1px solid var(--line);border-bottom:0}
+    .work-card.wide .card-content{padding:5mm}
+    .work-card.wide .card-content>p{max-width:112mm}
+    .page-footer{position:absolute;right:0;bottom:0;left:0;display:flex;justify-content:space-between;padding-top:3mm;border-top:1px solid var(--line);color:var(--muted);font-size:6.6pt}
+    .page-footer a{color:var(--blue)}
+    .mockup-page .page-intro{max-width:160mm}
+    .mockup-list{border-top:1px solid var(--line)}
+    .mockup-row{display:grid;grid-template-columns:11mm 1fr 14mm;align-items:center;gap:4mm;min-height:36mm;padding:4mm 2mm;border-bottom:1px solid var(--line);break-inside:avoid}
+    .mockup-index{color:var(--blue);font:700 9pt/1 Arial,sans-serif}
+    .mockup-row h2{margin:1.5mm 0;font-size:12pt}
+    .mockup-row p{max-width:145mm;color:var(--muted);font-size:8pt}
+    .mockup-mark{display:grid;place-items:center;width:11mm;height:11mm;border:1px solid #c8dcf7;border-radius:50%;color:var(--blue);font-size:13pt;font-weight:700}
+    .mockup-note{margin-top:7mm;padding:4mm;border-left:2px solid var(--blue);background:var(--pale);color:var(--muted);font-size:8pt}
+    @media screen{body{max-width:900px;margin:28px auto;padding:0 25px;font-size:15px}.catalog-page{min-height:980px;margin-bottom:28px;padding:28px 12px;box-shadow:0 3px 22px #17233b1a}.cover{padding:28px 12px}.cover h1{font-size:44px}.cover-lead{font-size:17px}.stat strong{font-size:29px}.work-page>h1,.mockup-page>h1{font-size:27px}.work-card{min-height:355px}.card-content{padding:15px}.card-content h2{font-size:19px}.card-content>p{font-size:12px}.card-meta,.stack span,.card-link,.card-status{font-size:9px}.work-card.wide{min-height:180px}.mockup-row{min-height:110px}.mockup-row h2{font-size:18px}.mockup-row p{font-size:12px}}
+  </style>
+</head>
+<body>
+  <section class="catalog-page cover">
+    <div class="cover-top"><div class="brand"><span class="brand-mark">M</span><span>MACEVO.Dev</span></div><span class="cover-label">PORTFOLIO · 2026</span></div>
+    <div class="cover-main">
+      <span class="eyebrow">PROJECT CATALOGUE</span>
+      <h1>Digital solutions<br><span>built for real needs.</span></h1>
+      <p class="cover-lead">A selection of client projects and my personal product, MACDIOS. Independent mockups — not delivered to clients — are shown separately without screenshots.</p>
+      <div class="stats"><div class="stat"><strong>9</strong><span>Client projects & personal product</span></div><div class="stat"><strong>5</strong><span>Independent mockups</span></div><div class="stat"><strong>14</strong><span>Documented projects in total</span></div></div>
+      <p class="cover-note">Project details and technologies reflect information documented in the portfolio. No unverified metrics are added. Projects hosted by their clients are identified without public links.</p>
+    </div>
+    <div class="cover-bottom"><div class="cover-contact"><strong>AVOCEVOU MAHOUDJRO CEPHACE</strong><a href="tel:+2290157179683">+229 01 57 17 96 83</a><a href="mailto:macevopro@gmail.com">macevopro@gmail.com</a></div><p class="cover-url"><a href="https://portfolio.cephacemacevo.workers.dev/">portfolio.cephacemacevo.workers.dev</a> · Cotonou, Benin</p></div>
+  </section>
+  <section class="catalog-page work-page">
+    <div class="page-heading"><span class="eyebrow">PORTFOLIO · SELECTED WORK</span><span class="page-count">01 / 03</span></div>
+    <h1>Client projects & personal product</h1>
+    <p class="page-intro">Selected work based on the information available. Public links and hosting are listed for each project.</p>
+    <div class="work-grid"><article class="work-card">
+    <div class="card-image"><img src="../images/macdios.jpg" alt="Interface de gestion commerciale MACDIOS"></div>
+    <div class="card-content">
+      <div class="card-meta"><span>Personal product</span><span>Management</span></div>
+      <h2>MACDIOS</h2>
+      <p>A business management application for tracking sales, stock and customer credit.</p>
+      <div class="stack"><span>React</span><span>Django</span><span>Railway</span></div>
+      <div class="card-footer"><a class="card-link" href="https://soothing-perception-production-e842d339.up.railway.app/">View project <span>↗</span></a></div>
+    </div>
+  </article><article class="work-card">
+    <div class="card-image"><img src="../images/mahoudjro-ia.png" alt="Capture de l’espace de travail MAHOUDJRO IA"></div>
+    <div class="card-content">
+      <div class="card-meta"><span>Client project</span><span>Platform</span></div>
+      <h2>MAHOUDJRO IA</h2>
+      <p>A SaaS workspace bringing conversations, contacts, campaigns and team tools together.</p>
+      <div class="stack"><span>SaaS</span></div>
+      <div class="card-footer"><a class="card-link" href="https://mahoudjro-ia.cephacemacevo.workers.dev/">View project <span>↗</span></a></div>
+    </div>
+  </article><article class="work-card wide">
+    <div class="card-image"><img src="../images/macevo.jpg" alt="Aperçu de la plateforme MACEVO"></div>
+    <div class="card-content">
+      <div class="card-meta"><span>Client project</span><span>SaaS</span></div>
+      <h2>MACEVO</h2>
+      <p>A platform intended to help students create and manage academic reports and dissertations.</p>
+      <div class="stack"><span>React</span><span>Django</span><span>Cloudflare Pages</span></div>
+      <div class="card-footer"><a class="card-link" href="https://macevo.pages.dev/">View project <span>↗</span></a></div>
+    </div>
+  </article></div>
+    <div class="page-footer"><span>AVOCEVOU MAHOUDJRO CEPHACE · MACEVO.DEV</span><a href="https://portfolio.cephacemacevo.workers.dev/">portfolio.cephacemacevo.workers.dev</a></div>
+  </section>
+<section class="catalog-page work-page">
+    <div class="page-heading"><span class="eyebrow">PORTFOLIO · SELECTED WORK</span><span class="page-count">02 / 03</span></div>
+    <h1>Client projects & personal product</h1>
+    <p class="page-intro">Selected work based on the information available. Public links and hosting are listed for each project.</p>
+    <div class="work-grid"><article class="work-card">
+    <div class="card-image"><img src="../images/agencis.jpg" alt="Tableau de bord Agencis"></div>
+    <div class="card-content">
+      <div class="card-meta"><span>Client project</span><span>Management</span></div>
+      <h2>Agencis</h2>
+      <p>A management SaaS application with a dashboard, user management and operational tracking.</p>
+      <div class="stack"><span>React</span><span>Django</span></div>
+      <div class="card-footer"><span class="card-status">Hosted by the client · public link not provided</span></div>
+    </div>
+  </article><article class="work-card">
+    <div class="card-image"><img src="../images/devisflash.jpg" alt="Interface de l’application DevisFlash"></div>
+    <div class="card-content">
+      <div class="card-meta"><span>Client project</span><span>SaaS</span></div>
+      <h2>DevisFlash</h2>
+      <p>A SaaS application for creating quotes, invoices and receipts across devices.</p>
+      <div class="stack"><span>React</span><span>Node.js</span><span>Cloudflare Workers</span></div>
+      <div class="card-footer"><a class="card-link" href="https://devisflash.cephacemacevo.workers.dev/">View project <span>↗</span></a></div>
+    </div>
+  </article><article class="work-card wide">
+    <div class="card-image"><img src="../images/molah.jpg" alt="Aperçu de la boutique Molah"></div>
+    <div class="card-content">
+      <div class="card-meta"><span>Client project</span><span>E-commerce</span></div>
+      <h2>Molah</h2>
+      <p>An e-commerce store with a catalogue, cart, orders and administration area.</p>
+      <div class="stack"><span>React</span><span>Django</span></div>
+      <div class="card-footer"><span class="card-status">Hosted by the client · public link not provided</span></div>
+    </div>
+  </article></div>
+    <div class="page-footer"><span>AVOCEVOU MAHOUDJRO CEPHACE · MACEVO.DEV</span><a href="https://portfolio.cephacemacevo.workers.dev/">portfolio.cephacemacevo.workers.dev</a></div>
+  </section>
+<section class="catalog-page work-page">
+    <div class="page-heading"><span class="eyebrow">PORTFOLIO · SELECTED WORK</span><span class="page-count">03 / 03</span></div>
+    <h1>Client projects & personal product</h1>
+    <p class="page-intro">Selected work based on the information available. Public links and hosting are listed for each project.</p>
+    <div class="work-grid"><article class="work-card">
+    <div class="card-image"><img src="../images/amour.jpg" alt="Aperçu de la plateforme Amour des Apôtres"></div>
+    <div class="card-content">
+      <div class="card-meta"><span>Client project</span><span>Platform</span></div>
+      <h2>Amour des Apôtres</h2>
+      <p>A web and mobile application for viewing and managing a parish community’s programmes.</p>
+      <div class="stack"><span>Angular</span><span>Node.js</span><span>PostgreSQL</span><span>Cloudflare Pages</span></div>
+      <div class="card-footer"><a class="card-link" href="https://5bca1368.amour-des-ap-tres.pages.dev/">View project <span>↗</span></a></div>
+    </div>
+  </article><article class="work-card">
+    <div class="card-image"><img src="../images/beninfeast.jpg" alt="Aperçu du site BéninFeast"></div>
+    <div class="card-content">
+      <div class="card-meta"><span>Client project</span><span>Website</span></div>
+      <h2>BéninFeast</h2>
+      <p>A restaurant website built with React and Django, with a menu, gallery, reservations and WhatsApp contact.</p>
+      <div class="stack"><span>React</span><span>Django</span></div>
+      <div class="card-footer"><span class="card-status">Hosted by the client · public link not provided</span></div>
+    </div>
+  </article><article class="work-card wide">
+    <div class="card-image"><img src="../images/eatfood.jpg" alt="Aperçu du site The Eat Food"></div>
+    <div class="card-content">
+      <div class="card-meta"><span>Client project</span><span>Website</span></div>
+      <h2>The Eat Food</h2>
+      <p>A home-cooked meal delivery website in Cotonou and Calavi, with a menu and cart.</p>
+      <div class="stack"><span>React</span><span>Django</span><span>Cloudflare Workers</span></div>
+      <div class="card-footer"><a class="card-link" href="https://the-eat-food.cephacemacevo.workers.dev/">View project <span>↗</span></a></div>
+    </div>
+  </article></div>
+    <div class="page-footer"><span>AVOCEVOU MAHOUDJRO CEPHACE · MACEVO.DEV</span><a href="https://portfolio.cephacemacevo.workers.dev/">portfolio.cephacemacevo.workers.dev</a></div>
+  </section>
+  <section class="catalog-page mockup-page">
+    <div class="page-heading"><span class="eyebrow">EXPLORATIONS · SEPARATE FROM CLIENT WORK</span><span class="page-count">SEPARATE SECTION</span></div>
+    <h1>Mockups & demonstrations</h1>
+    <p class="page-intro">Independent prototypes — not delivered to clients — are grouped separately from client projects and shown without interface screenshots.</p>
+    <div class="mockup-list"><article class="mockup-row">
+  <span class="mockup-index">01</span>
+  <div><div class="card-meta"><span>Independent prototype</span><span>HTML · CSS · JavaScript</span></div><h2>Restaurant Le Caviar</h2><p>An interactive restaurant mockup with a menu, cart, gallery and WhatsApp reservations.</p></div>
+  <span class="mockup-mark" aria-hidden="true">M</span>
+</article><article class="mockup-row">
+  <span class="mockup-index">02</span>
+  <div><div class="card-meta"><span>Independent prototype</span><span>HTML · CSS · JavaScript</span></div><h2>Nègro Palace</h2><p>A bar and restaurant mockup with navigation, menu and reservation contact.</p></div>
+  <span class="mockup-mark" aria-hidden="true">M</span>
+</article><article class="mockup-row">
+  <span class="mockup-index">03</span>
+  <div><div class="card-meta"><span>Independent prototype</span><span>HTML · CSS · JavaScript</span></div><h2>The Summit Restaurant</h2><p>A restaurant website mockup for presenting a menu, gallery and contact options.</p></div>
+  <span class="mockup-mark" aria-hidden="true">M</span>
+</article><article class="mockup-row">
+  <span class="mockup-index">04</span>
+  <div><div class="card-meta"><span>Independent prototype</span><span>HTML · CSS · JavaScript</span></div><h2>La Cabane du Pêcheur</h2><p>An interactive restaurant mockup with a menu, cart, gallery and reservations.</p></div>
+  <span class="mockup-mark" aria-hidden="true">M</span>
+</article><article class="mockup-row">
+  <span class="mockup-index">05</span>
+  <div><div class="card-meta"><span>Independent prototype</span><span>HTML · CSS · JavaScript</span></div><h2>Bar-restaurant Bidossèssi</h2><p>A restaurant mockup with venue details, menu, gallery and reservation links.</p></div>
+  <span class="mockup-mark" aria-hidden="true">M</span>
+</article></div>
+    <p class="mockup-note">Commercial details shown in some mockups, such as prices or a venue’s contact information, are demonstration content and should be confirmed with the relevant client.</p>
+    <div class="page-footer"><span>AVOCEVOU MAHOUDJRO CEPHACE · MACEVO.DEV</span><a href="https://portfolio.cephacemacevo.workers.dev/">portfolio.cephacemacevo.workers.dev</a></div>
+  </section>
+</body>
+</html>

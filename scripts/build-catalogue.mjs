@@ -4,6 +4,7 @@ import { runInNewContext } from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const language = process.argv.includes('--en') ? 'en' : 'fr';
 const source = await readFile(path.join(root, 'projects.js'), 'utf8');
 const context = { window: {} };
 runInNewContext(source, context);
@@ -27,24 +28,50 @@ const categoryLabels = {
   mockup: 'Maquette',
   webapp: 'Application web',
 };
+const copy = language === 'en' ? {
+  category: { website: 'Website', saas: 'SaaS', ecommerce: 'E-commerce', platform: 'Platform', management: 'Management', mockup: 'Mockup', webapp: 'Web application' },
+  clientHosted: 'Hosted by the client · public link not provided',
+  openProject: 'View project', presented: 'Presented in the portfolio', personal: 'Personal product', client: 'Client project', project: 'Project',
+  portfolio: 'PORTFOLIO · SELECTED WORK', workHeading: 'Client projects & personal product', workIntro: 'Selected work based on the information available. Public links and hosting are listed for each project.',
+  mockupType: 'Independent prototype', mockupHeading: 'EXPLORATIONS · SEPARATE FROM CLIENT WORK', mockupTitle: 'Mockups & demonstrations',
+  mockupIntro: 'Independent prototypes — not delivered to clients — are grouped separately from client projects and shown without interface screenshots.',
+  mockupNote: 'Commercial details shown in some mockups, such as prices or a venue’s contact information, are demonstration content and should be confirmed with the relevant client.', city: 'Cotonou, Benin',
+  coverEyebrow: 'PROJECT CATALOGUE', coverTitle: 'Digital solutions<br><span>built for real needs.</span>',
+  coverLead: 'A selection of client projects and my personal product, MACDIOS. Independent mockups — not delivered to clients — are shown separately without screenshots.',
+  clientCount: 'Client projects & personal product', mockupCount: 'Independent mockups', totalCount: 'Documented projects in total',
+  coverNote: 'Project details and technologies reflect information documented in the portfolio. No unverified metrics are added. Projects hosted by their clients are identified without public links.',
+  perPage: 'PORTFOLIO · SELECTED WORK', locale: 'en', filename: 'catalogue-en.html', done: 'Generated English catalogue', separate: 'SEPARATE SECTION',
+} : {
+  category: categoryLabels,
+  clientHosted: 'Hébergé par le client · lien public non communiqué', openProject: 'Ouvrir le projet', presented: 'Projet présenté dans le portfolio', personal: 'Produit personnel', client: 'Projet client', project: 'Projet',
+  portfolio: 'PORTFOLIO · SÉLECTION', workHeading: 'Projets clients & produit personnel', workIntro: 'Réalisations présentées à partir des informations disponibles. Les liens publics et l’hébergement sont indiqués pour chaque projet.',
+  mockupType: 'Prototype indépendant', mockupHeading: 'EXPLORATIONS · HORS PROJETS CLIENTS', mockupTitle: 'Maquettes & démonstrations',
+  mockupIntro: 'Prototypes indépendants, non livrés à des clients, ils sont regroupés à part et présentés sans captures d’interfaces pour les distinguer des réalisations client.',
+  mockupNote: 'Les éléments commerciaux visibles dans certaines maquettes, comme les prix ou les coordonnées d’un établissement, sont des contenus de démonstration et doivent être confirmés par le client concerné.', city: 'Cotonou, Bénin',
+  coverEyebrow: 'CATALOGUE DE PROJETS', coverTitle: 'Des solutions numériques<br><span>pensées pour le terrain.</span>',
+  coverLead: 'Une sélection de projets conçus pour des clients et de mon produit personnel, MACDIOS. Les maquettes indépendantes — non livrées à des clients — sont présentées à part, sans captures.',
+  clientCount: 'Projets clients & produit personnel', mockupCount: 'Maquettes indépendantes', totalCount: 'Projets documentés au total',
+  coverNote: 'Les fiches reprennent les informations et technologies documentées dans le portfolio. Aucun résultat chiffré non vérifié n’est ajouté. Les projets hébergés par leurs clients sont signalés sans lien public.',
+  perPage: 'PORTFOLIO · SÉLECTION', locale: 'fr', filename: 'catalogue.html', done: 'Generated French catalogue', separate: 'À PART',
+};
 
 const projectCard = (project, index) => {
-  const copy = project.fr || {};
+  const projectCopy = project[language] || project.fr || {};
   const status = project.access === 'client-hosted'
-    ? '<span class="card-status">Hébergé par le client · lien public non communiqué</span>'
+    ? `<span class="card-status">${copy.clientHosted}</span>`
     : project.url
-      ? `<a class="card-link" href="${escapeHtml(project.url)}">Ouvrir le projet <span>↗</span></a>`
-      : '<span class="card-status">Projet présenté dans le portfolio</span>';
+      ? `<a class="card-link" href="${escapeHtml(project.url)}">${copy.openProject} <span>↗</span></a>`
+      : `<span class="card-status">${copy.presented}</span>`;
   const image = project.image
     ? `<div class="card-image"><img src="../${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt || project.title)}"></div>`
     : '';
-  const kind = project.type === 'personal' ? 'Produit personnel' : 'Projet client';
+  const kind = project.type === 'personal' ? copy.personal : copy.client;
   return `<article class="work-card${index === 2 ? ' wide' : ''}">
     ${image}
     <div class="card-content">
-      <div class="card-meta"><span>${escapeHtml(kind)}</span><span>${escapeHtml(categoryLabels[project.category] || 'Projet')}</span></div>
+      <div class="card-meta"><span>${escapeHtml(kind)}</span><span>${escapeHtml(copy.category[project.category] || copy.project)}</span></div>
       <h2>${escapeHtml(project.title)}</h2>
-      <p>${escapeHtml(copy.short || copy.overview || '')}</p>
+      <p>${escapeHtml(projectCopy.short || projectCopy.overview || '')}</p>
       <div class="stack">${(project.stack || []).map((technology) => `<span>${escapeHtml(technology)}</span>`).join('')}</div>
       <div class="card-footer">${status}</div>
     </div>
@@ -56,9 +83,9 @@ for (let start = 0; start < clientWork.length; start += 3) {
   const pageProjects = clientWork.slice(start, start + 3);
   const pageNumber = Math.floor(start / 3) + 1;
   workPages.push(`<section class="catalog-page work-page">
-    <div class="page-heading"><span class="eyebrow">PORTFOLIO · SÉLECTION</span><span class="page-count">${String(pageNumber).padStart(2, '0')} / ${String(Math.ceil(clientWork.length / 3)).padStart(2, '0')}</span></div>
-    <h1>Projets clients &amp; produit personnel</h1>
-    <p class="page-intro">Réalisations présentées à partir des informations disponibles. Les liens publics et l’hébergement sont indiqués pour chaque projet.</p>
+    <div class="page-heading"><span class="eyebrow">${copy.portfolio}</span><span class="page-count">${String(pageNumber).padStart(2, '0')} / ${String(Math.ceil(clientWork.length / 3)).padStart(2, '0')}</span></div>
+    <h1>${copy.workHeading}</h1>
+    <p class="page-intro">${copy.workIntro}</p>
     <div class="work-grid">${pageProjects.map(projectCard).join('')}</div>
     <div class="page-footer"><span>AVOCEVOU MAHOUDJRO CEPHACE · MACEVO.DEV</span><a href="https://portfolio.cephacemacevo.workers.dev/">portfolio.cephacemacevo.workers.dev</a></div>
   </section>`);
@@ -66,16 +93,16 @@ for (let start = 0; start < clientWork.length; start += 3) {
 
 const mockupRows = mockups.map((project, index) => `<article class="mockup-row">
   <span class="mockup-index">${String(index + 1).padStart(2, '0')}</span>
-  <div><div class="card-meta"><span>Prototype indépendant</span><span>HTML · CSS · JavaScript</span></div><h2>${escapeHtml(project.title)}</h2><p>${escapeHtml(project.fr?.short || '')}</p></div>
+  <div><div class="card-meta"><span>${copy.mockupType}</span><span>HTML · CSS · JavaScript</span></div><h2>${escapeHtml(project.title)}</h2><p>${escapeHtml(project[language]?.short || project.fr?.short || '')}</p></div>
   <span class="mockup-mark" aria-hidden="true">M</span>
 </article>`).join('');
 
 const html = `<!doctype html>
-<html lang="fr">
+<html lang="${copy.locale}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catalogue de projets — Avocevou Mahoudjro Cephace</title>
+  <title>${language === 'en' ? 'Project catalogue — Avocevou Mahoudjro Cephace' : 'Catalogue de projets — Avocevou Mahoudjro Cephace'}</title>
   <style>
     @page{size:A4;margin:13mm 14mm}
     *{box-sizing:border-box}
@@ -144,25 +171,25 @@ const html = `<!doctype html>
   <section class="catalog-page cover">
     <div class="cover-top"><div class="brand"><span class="brand-mark">M</span><span>MACEVO.Dev</span></div><span class="cover-label">PORTFOLIO · ${new Date().getFullYear()}</span></div>
     <div class="cover-main">
-      <span class="eyebrow">CATALOGUE DE PROJETS</span>
-      <h1>Des solutions numériques<br><span>pensées pour le terrain.</span></h1>
-      <p class="cover-lead">Une sélection de projets conçus pour des clients et de mon produit personnel, MACDIOS. Les maquettes indépendantes sont présentées séparément.</p>
-      <div class="stats"><div class="stat"><strong>${clientWork.length}</strong><span>Projets clients &amp; produit personnel</span></div><div class="stat"><strong>${mockups.length}</strong><span>Maquettes indépendantes</span></div><div class="stat"><strong>${allProjects.length}</strong><span>Projets documentés au total</span></div></div>
-      <p class="cover-note">Les fiches reprennent les informations et technologies documentées dans le portfolio. Aucun résultat chiffré non vérifié n’est ajouté. Les projets hébergés par leurs clients sont signalés sans lien public.</p>
+      <span class="eyebrow">${copy.coverEyebrow}</span>
+      <h1>${copy.coverTitle}</h1>
+      <p class="cover-lead">${copy.coverLead}</p>
+      <div class="stats"><div class="stat"><strong>${clientWork.length}</strong><span>${copy.clientCount}</span></div><div class="stat"><strong>${mockups.length}</strong><span>${copy.mockupCount}</span></div><div class="stat"><strong>${allProjects.length}</strong><span>${copy.totalCount}</span></div></div>
+      <p class="cover-note">${copy.coverNote}</p>
     </div>
-    <div class="cover-bottom"><div class="cover-contact"><strong>AVOCEVOU MAHOUDJRO CEPHACE</strong><a href="tel:+2290157179683">+229 01 57 17 96 83</a><a href="mailto:macevopro@gmail.com">macevopro@gmail.com</a></div><p class="cover-url"><a href="https://portfolio.cephacemacevo.workers.dev/">portfolio.cephacemacevo.workers.dev</a> · Cotonou, Bénin</p></div>
+    <div class="cover-bottom"><div class="cover-contact"><strong>AVOCEVOU MAHOUDJRO CEPHACE</strong><a href="tel:+2290157179683">+229 01 57 17 96 83</a><a href="mailto:macevopro@gmail.com">macevopro@gmail.com</a></div><p class="cover-url"><a href="https://portfolio.cephacemacevo.workers.dev/">portfolio.cephacemacevo.workers.dev</a> · ${copy.city}</p></div>
   </section>
   ${workPages.join('\n')}
   <section class="catalog-page mockup-page">
-    <div class="page-heading"><span class="eyebrow">EXPLORATIONS · HORS PROJETS CLIENTS</span><span class="page-count">À PART</span></div>
-    <h1>Maquettes &amp; démonstrations</h1>
-    <p class="page-intro">Ces prototypes sont réunis à part des projets clients. Ils sont présentés sans captures d’interfaces afin de les distinguer clairement de produits livrés.</p>
+    <div class="page-heading"><span class="eyebrow">${copy.mockupHeading}</span><span class="page-count">${copy.separate}</span></div>
+    <h1>${copy.mockupTitle}</h1>
+    <p class="page-intro">${copy.mockupIntro}</p>
     <div class="mockup-list">${mockupRows}</div>
-    <p class="mockup-note">Les éléments commerciaux visibles dans certaines maquettes, comme les prix ou les coordonnées d’un établissement, sont des contenus de démonstration et doivent être confirmés par le client concerné.</p>
+    <p class="mockup-note">${copy.mockupNote}</p>
     <div class="page-footer"><span>AVOCEVOU MAHOUDJRO CEPHACE · MACEVO.DEV</span><a href="https://portfolio.cephacemacevo.workers.dev/">portfolio.cephacemacevo.workers.dev</a></div>
   </section>
 </body>
 </html>`;
 
-await writeFile(path.join(root, 'documents/catalogue.html'), html);
-console.log(`Generated French catalogue source with ${clientWork.length} client and personal projects and ${mockups.length} separate mockups.`);
+await writeFile(path.join(root, `documents/${copy.filename}`), html);
+console.log(`${copy.done} source with ${clientWork.length} client and personal projects and ${mockups.length} separate mockups.`);

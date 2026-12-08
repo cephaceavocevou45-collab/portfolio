@@ -10,9 +10,13 @@ const requiredFiles = [
   'app.js',
   'projects.js',
   'documents/cv.html',
+  'documents/cv-en.html',
   'documents/CV_Avocevou_Mahoudjro_Cephace.pdf',
+  'documents/CV_Avocevou_Mahoudjro_Cephace_EN.pdf',
   'documents/catalogue.html',
+  'documents/catalogue-en.html',
   'documents/Catalogue_Projets_Avocevou_Cephace.pdf',
+  'documents/Catalogue_Projets_Avocevou_Cephace_EN.pdf',
   'favicon.svg',
   'robots.txt',
   'sitemap.xml',
@@ -108,15 +112,30 @@ const pdf = await readFile(path.join(root, 'documents/CV_Avocevou_Mahoudjro_Ceph
 if (pdf.subarray(0, 5).toString() !== '%PDF-' || (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 1) {
   throw new Error('The downloadable CV must be a valid, one-page PDF.');
 }
+const englishCv = await readFile(path.join(root, 'documents/cv-en.html'), 'utf8');
+if (!englishCv.includes('Certificate awarded') || !englishCv.includes('28 November 2026') || !englishCv.includes('personal project')) {
+  throw new Error('The English CV must include the QHSSE certificate date and identify MACDIOS as a personal project.');
+}
+const englishCvPdf = await readFile(path.join(root, 'documents/CV_Avocevou_Mahoudjro_Cephace_EN.pdf'));
+if (englishCvPdf.subarray(0, 5).toString() !== '%PDF-' || (englishCvPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 1) {
+  throw new Error('The downloadable English CV must be a valid, one-page PDF.');
+}
 const cataloguePdf = await readFile(path.join(root, 'documents/Catalogue_Projets_Avocevou_Cephace.pdf'));
 if (cataloguePdf.subarray(0, 5).toString() !== '%PDF-' || (cataloguePdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 5) {
   throw new Error('The downloadable project catalogue must be a valid, five-page PDF.');
 }
+const englishCataloguePdf = await readFile(path.join(root, 'documents/Catalogue_Projets_Avocevou_Cephace_EN.pdf'));
+if (englishCataloguePdf.subarray(0, 5).toString() !== '%PDF-' || (englishCataloguePdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 5) {
+  throw new Error('The downloadable English project catalogue must be a valid, five-page PDF.');
+}
 const assetsIgnore = await readFile(path.join(root, '.assetsignore'), 'utf8');
-for (const ignoredPath of ['.github/', 'scripts/', 'tmp/', 'documents/cv.html']) {
+for (const ignoredPath of ['.github/', 'scripts/', 'tmp/', 'documents/cv.html', 'documents/cv-en.html', 'documents/catalogue.html', 'documents/catalogue-en.html']) {
   if (!assetsIgnore.includes(ignoredPath)) {
     throw new Error(`Static asset publishing should exclude ${ignoredPath}.`);
   }
+}
+if (!html.includes('data-i18n="sendWhatsApp">Préparer un message WhatsApp')) {
+  throw new Error('The contact button label must match the WhatsApp action.');
 }
 if (/PUBWEK/i.test(html) || /PUBWEK/i.test(await readFile(path.join(root, 'app.js'), 'utf8'))) {
   throw new Error('The portfolio must not reference PUBWEK.');
