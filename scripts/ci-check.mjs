@@ -43,8 +43,8 @@ const projects = await readFile(path.join(root, 'projects.js'), 'utf8');
 const catalogWindow = {};
 runInNewContext(projects, { window: catalogWindow });
 const catalog = catalogWindow.PORTFOLIO_PROJECTS;
-if (catalog.length !== 14) {
-  throw new Error(`Expected 14 portfolio projects; found ${catalog.length}.`);
+if (catalog.length !== 15) {
+  throw new Error(`Expected 15 portfolio projects; found ${catalog.length}.`);
 }
 if (catalog.some((project) => /pubwek/i.test(project.id + project.title))) {
   throw new Error('A project marked confidential by its client is present in the portfolio catalogue.');
@@ -53,7 +53,7 @@ const personalProject = catalog.find((project) => project.id === 'macdios');
 if (personalProject?.type !== 'personal') {
   throw new Error('MACDIOS must remain marked as the personal project.');
 }
-if (catalog.some((project) => !['macdios', 'le-caviar', 'negro-palace', 'the-summit', 'cabane-du-pecheur', 'bidossessi'].includes(project.id) && project.type !== 'client')) {
+if (catalog.some((project) => !['macdios', 'dev-trade', 'le-caviar', 'negro-palace', 'the-summit', 'cabane-du-pecheur', 'bidossessi'].includes(project.id) && project.type !== 'client')) {
   throw new Error('Only client work, MACDIOS and the separated mockups should appear in the portfolio.');
 }
 const mockupIds = ['le-caviar', 'negro-palace', 'the-summit', 'cabane-du-pecheur', 'bidossessi'];
