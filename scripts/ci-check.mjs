@@ -109,8 +109,8 @@ if (!cv.includes('28 novembre 2026') || !cv.includes('QHSSE au quotidien') || /P
   throw new Error('The CV must include the QHSSE certificate date and exclude the project withheld by its client.');
 }
 const pdf = await readFile(path.join(root, 'documents/CV_Avocevou_Mahoudjro_Cephace.pdf'));
-if (pdf.subarray(0, 5).toString() !== '%PDF-' || (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 1) {
-  throw new Error('The downloadable CV must be a valid, one-page PDF.');
+if (pdf.subarray(0, 5).toString() !== '%PDF-' || (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 2) {
+  throw new Error('The downloadable CV must be a valid, two-page PDF.');
 }
 const englishCv = await readFile(path.join(root, 'documents/cv-en.html'), 'utf8');
 if (!englishCv.includes('Certificate awarded') || !englishCv.includes('28 November 2026') || !englishCv.includes('personal project')) {
