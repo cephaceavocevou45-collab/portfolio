@@ -121,12 +121,12 @@ if (englishCvPdf.subarray(0, 5).toString() !== '%PDF-' || (englishCvPdf.toString
   throw new Error('The downloadable English CV must be a valid, one-page PDF.');
 }
 const cataloguePdf = await readFile(path.join(root, 'documents/Catalogue_Projets_Avocevou_Cephace.pdf'));
-if (cataloguePdf.subarray(0, 5).toString() !== '%PDF-' || (cataloguePdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 5) {
-  throw new Error('The downloadable project catalogue must be a valid, five-page PDF.');
+if (cataloguePdf.subarray(0, 5).toString() !== '%PDF-' || (cataloguePdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 6) {
+  throw new Error('The downloadable project catalogue must be a valid, six-page PDF.');
 }
 const englishCataloguePdf = await readFile(path.join(root, 'documents/Catalogue_Projets_Avocevou_Cephace_EN.pdf'));
-if (englishCataloguePdf.subarray(0, 5).toString() !== '%PDF-' || (englishCataloguePdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 5) {
-  throw new Error('The downloadable English project catalogue must be a valid, five-page PDF.');
+if (englishCataloguePdf.subarray(0, 5).toString() !== '%PDF-' || (englishCataloguePdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 6) {
+  throw new Error('The downloadable English project catalogue must be a valid, six-page PDF.');
 }
 const assetsIgnore = await readFile(path.join(root, '.assetsignore'), 'utf8');
 for (const ignoredPath of ['.github/', 'scripts/', 'tmp/', 'documents/cv.html', 'documents/cv-en.html', 'documents/catalogue.html', 'documents/catalogue-en.html']) {

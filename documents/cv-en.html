@@ -29,7 +29,7 @@
     .education{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
     footer{margin-top:8mm;padding-top:4px;border-top:1px solid #dce5f1;color:#697892;text-align:center;font-size:7.7pt}
     @media screen{body{max-width:850px;margin:36px auto;padding:0 28px;font-size:15px;line-height:1.55}header{padding:0 0 18px;margin-bottom:24px}h1{font-size:34px}.title{font-size:14px}.contact{font-size:13px;gap:6px 18px}section{margin-top:24px}h2{font-size:14px;padding-bottom:5px}.skills,.project-list,.education{gap:10px 22px}footer{margin-top:44px;font-size:12px}}
-    @media print{footer{display:none}}
+    @media print{@page{size:A4;margin:8mm 12mm}body{font-size:8.3pt;line-height:1.23}header{padding-bottom:6px;margin-bottom:7px}h1{font-size:21pt}.contact{font-size:7.6pt;gap:3px 11px}section{margin-top:6px;break-inside:auto}h2{margin-bottom:3px;padding-bottom:2px;font-size:9.3pt}p{margin-bottom:3px}ul{margin:2px 0 3px}.skills{gap:2px 12px}.project-list{gap:3px 12px}.stack{font-size:7.5pt}.education{gap:3px 12px}footer{display:none}}
     @media screen and (max-width:600px){body{margin:20px auto;padding:0 18px}h1{font-size:27px}.skills,.project-list,.education{grid-template-columns:1fr}}
   </style>
 </head>
@@ -73,6 +73,7 @@
     <div class="project-list">
       <p class="project"><strong>MAHOUDJRO IA</strong> <span class="stack">| Client SaaS</span><br>Workspace bringing conversations, contacts, campaigns and team tools together.</p>
       <p class="project"><strong>MACDIOS</strong> <span class="stack">| React · Django · Railway · Personal project</span><br>Business management application for sales, stock and customer credit.</p>
+      <p class="project"><strong><a href="https://macevo-assist.pages.dev/">MACEVO Assist</a></strong> <span class="stack">| React · Vite · Django · PostgreSQL · AI · Personal project</span><br>Web assistant for shops, with product catalogue and answers to common questions. Prototype online; WhatsApp Business connection and frontend/backend exchanges remain under validation.</p>
       <p class="project"><strong>MACEVO</strong> <span class="stack">| React · Django · Client project</span><br>SaaS platform for creating and managing academic reports and dissertations.</p>
       <p class="project"><strong>Agencis</strong> <span class="stack">| React · Django · Client project</span><br>Management application with dashboard, user administration and statistics.</p>
       <p class="project"><strong>DevisFlash</strong> <span class="stack">| React · Node.js · Client project</span><br>SaaS application for creating quotes, invoices and receipts.</p>
