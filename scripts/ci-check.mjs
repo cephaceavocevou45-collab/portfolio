@@ -129,7 +129,7 @@ if (englishCataloguePdf.subarray(0, 5).toString() !== '%PDF-' || (englishCatalog
   throw new Error('The downloadable English project catalogue must be a valid, six-page PDF.');
 }
 const assetsIgnore = await readFile(path.join(root, '.assetsignore'), 'utf8');
-for (const ignoredPath of ['.github/', 'scripts/', 'tmp/', 'documents/cv.html', 'documents/cv-en.html', 'documents/catalogue.html', 'documents/catalogue-en.html']) {
+for (const ignoredPath of ['.github/', 'scripts/', '.verify/', 'tmp/', 'documents/cv.html', 'documents/cv-en.html', 'documents/catalogue.html', 'documents/catalogue-en.html']) {
   if (!assetsIgnore.includes(ignoredPath)) {
     throw new Error(`Static asset publishing should exclude ${ignoredPath}.`);
   }
