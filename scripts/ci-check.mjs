@@ -113,12 +113,12 @@ if (pdf.subarray(0, 5).toString() !== '%PDF-' || (pdf.toString('latin1').match(/
   throw new Error('The downloadable CV must be a valid, two-page PDF.');
 }
 const englishCv = await readFile(path.join(root, 'documents/cv-en.html'), 'utf8');
-if (!englishCv.includes('Certificate awarded') || !englishCv.includes('28 November 2026') || !englishCv.includes('personal project')) {
-  throw new Error('The English CV must include the QHSSE certificate date and identify MACDIOS as a personal project.');
+if (!englishCv.includes('Certificate awarded') || !englishCv.includes('28 November 2026') || !englishCv.includes('Since 2022') || !englishCv.includes('Since 2023') || !englishCv.includes('Vue.js') || !englishCv.includes('DEV TRADE') || !englishCv.includes('MACDIOS') || !englishCv.includes('MACEVO Assist') || !englishCv.includes('QHSSE')) {
+  throw new Error('The English CV must match the French CV experience, projects, technologies and certificate.');
 }
 const englishCvPdf = await readFile(path.join(root, 'documents/CV_Avocevou_Mahoudjro_Cephace_EN.pdf'));
-if (englishCvPdf.subarray(0, 5).toString() !== '%PDF-' || (englishCvPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 1) {
-  throw new Error('The downloadable English CV must be a valid, one-page PDF.');
+if (englishCvPdf.subarray(0, 5).toString() !== '%PDF-' || (englishCvPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 2) {
+  throw new Error('The downloadable English CV must be a valid, two-page PDF.');
 }
 const cataloguePdf = await readFile(path.join(root, 'documents/Catalogue_Projets_Avocevou_Cephace.pdf'));
 if (cataloguePdf.subarray(0, 5).toString() !== '%PDF-' || (cataloguePdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length !== 6) {
