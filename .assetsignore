@@ -1,14 +1,1 @@
-.git/
-.wrangler/
-.github/
-scripts/
-tmp/
-.miktex/
-wrangler.jsonc
-.assetsignore
-README.md
-documents/cv.html
-documents/catalogue.html
-documents/cv-en.html
-documents/catalogue-en.html
-.verify/
+﻿.wrangler/
